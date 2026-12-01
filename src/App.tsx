@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, Code2, Command, FileText, Github, Keyboard as KeyboardIcon, Link2, Menu, MessageCircle, StickyNote, Terminal, Timer, X } from 'lucide-react'
 import Launcher from './Launcher'
 import { Assistant, Automation, Extensions, Testimonials } from './Showcases'
-import { Diagram, FeatureKeyboard, HeroLight, Keyboard, Light } from './Visuals'
+import { Diagram, FeatureKeyboard, HeroLight, Keyboard, Light, ResourceArtwork } from './Visuals'
 
 const navLinks = [
   ['Launcher', '#demo'], ['Features', '#features'], ['Extensions', '#extensions'], ['Assist', '#assistant'],
@@ -22,7 +22,7 @@ const resources = [
   { title: 'Make time for deep work', icon: Timer, tone: 'green', anchor: '#assistant' },
   { title: 'Put quicklinks to work', icon: Link2, tone: 'rose', anchor: '#automation' },
   { title: 'Collect thoughts in Notes', icon: StickyNote, tone: 'ochre', anchor: '#tools' },
-]
+] as const
 
 const footer = [
   { name: 'Product', links: [['Launcher', '#demo'], ['Productivity', '#features'], ['Extensions', '#extensions'], ['Assist', '#assistant'], ['Download', '#download']] },
@@ -86,7 +86,7 @@ function Community() {
       <article><h3><MessageCircle /> Workflow stories</h3><p>See how designers, developers, and writers might organize the small tasks in their day.</p><a className="inline-link" href="#stories">Explore the stories <ArrowRight size={15} /></a></article>
       <article><h3><Github /> The workbench</h3><p>Take a closer look at how commands are built, from search results to actions.</p><a className="inline-link" href="#developers">Visit the workbench <ArrowRight size={15} /></a></article>
     </div>
-    <div id="resources" className="resource-grid">{resources.map(({ title, icon: Icon, tone, anchor }) => <a className="resource-card" key={title} href={anchor}><div className={`resource-art resource-${tone}`}><span><Icon size={34} strokeWidth={1.5} /></span></div><h3>{title}</h3></a>)}</div>
+    <div id="resources" className="resource-grid">{resources.map(({ title, icon: Icon, tone, anchor }) => <a className="resource-card" key={title} href={anchor}><ResourceArtwork tone={tone} Icon={Icon} /><h3>{title}</h3></a>)}</div>
     <div className="community-end"><p>Want something to keep beside the demo?</p><a className="inline-link" href="/keystream-guide.md" download><ArrowDownToLine size={17} /> Download the field guide</a></div>
   </section>
 }

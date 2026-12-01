@@ -97,6 +97,21 @@ export function Keyboard() {
   </div>
 }
 
+const resourceDetails = {
+  violet: <g><path d="M37 78h134l-14 19H51z" /><path d="M57 84h17m6 0h44m7 0h20M62 90h23m8 0h37m7 0h8M56 26h96a8 8 0 0 1 8 8v29H48V34a8 8 0 0 1 8-8z" /></g>,
+  blue: <g><rect x="35" y="24" width="56" height="76" rx="8" /><path d="M46 39h28m-28 11h20m-20 11h33m-33 11h16m-16 11h27M96 62h23m-6-5 6 5-6 5M121 35h46v52h-46z" /></g>,
+  green: <g><circle cx="102" cy="58" r="44" strokeDasharray="2 5" /><path d="M102 22a36 36 0 1 1-36 36" strokeWidth="2" /><path d="M29 56h18m111 0h18m-74 50v8m0-112v8" /></g>,
+  rose: <g><path d="M35 88l38-29 31 16 31-37 34 8" strokeDasharray="4 4" /><circle cx="35" cy="88" r="6" /><circle cx="73" cy="59" r="6" /><circle cx="135" cy="38" r="6" /><circle cx="169" cy="46" r="6" /><path d="M47 98h113M39 22h54" /></g>,
+  ochre: <g><path d="M61 18h74l15 15v64H61zM135 18v15h15M71 48h16m-16 14h16m-16 14h16m27 6h22m-22 8h15M54 31v74h83" /><path d="M74 43l3 3 6-7m-9 23 3 3 6-7" /></g>,
+}
+
+export function ResourceArtwork({ tone, Icon }: { tone: keyof typeof resourceDetails; Icon: LucideIcon }) {
+  return <div className={`resource-art resource-${tone}`} aria-hidden="true">
+    <svg className="resource-detail" viewBox="0 0 208 120" fill="none" stroke="currentColor" strokeLinejoin="round">{resourceDetails[tone]}</svg>
+    <span><Icon size={34} strokeWidth={1.5} /></span>
+  </div>
+}
+
 const diagrams = {
   layers: <g>
     <path d="M37 99l83-64 176 64-82 65zM37 111l177 65 82-64M37 125l177 64 82-64" opacity=".58" />
