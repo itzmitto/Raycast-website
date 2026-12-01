@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, Code2, Command, Crosshair, FileText, Github, Keyboard as KeyboardIcon, Link2, Menu, MessageCircle, StickyNote, Terminal, Timer, UserRound, X, Zap } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, Code2, Command, FileText, Github, Keyboard as KeyboardIcon, Link2, Menu, MessageCircle, StickyNote, Terminal, Timer, X } from 'lucide-react'
 import Launcher from './Launcher'
 import { Assistant, Automation, Extensions, Testimonials } from './Showcases'
-import { Diagram, HeroLight, Keyboard, Light } from './Visuals'
+import { Diagram, FeatureKeyboard, HeroLight, Keyboard, Light } from './Visuals'
 
 const navLinks = [
   ['Launcher', '#demo'], ['Features', '#features'], ['Extensions', '#extensions'], ['Assist', '#assistant'],
@@ -128,6 +128,7 @@ export default function App() {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return
+        target.classList.add('in-view')
         target.animate([{ opacity: '.72', transform: 'translateY(14px)' }, { opacity: '1', transform: 'translateY(0)' }], { duration: 620, easing: 'ease-out' })
         observer.unobserve(target)
       })
@@ -151,7 +152,7 @@ export default function App() {
       </section>
       <section id="features" className="shell section-space productivity reveal">
         <div className="productivity-copy"><div className="section-heading left"><h2>Keep the work in front of you.</h2><p>Find the next thing without losing track of this one.</p></div><Download placement="feature" /></div>
-        <div className="productivity-art"><Keyboard /><div className="productivity-cards">{[{ Icon: Zap, title: 'Fast.', copy: 'Find it as you type.' }, { Icon: Command, title: 'Keyboard-first.', copy: 'Stay on the keys.' }, { Icon: UserRound, title: 'Personal.', copy: 'Keep your tools close.' }, { Icon: Crosshair, title: 'Focused.', copy: 'A place for each task.' }].map(({ Icon, title, copy }) => <div key={title}><Icon size={22} aria-hidden="true" /><p><strong>{title}</strong> {copy}</p></div>)}</div></div>
+        <FeatureKeyboard />
       </section>
       <Extensions />
       <Assistant />
@@ -161,7 +162,7 @@ export default function App() {
       <Community />
       <Developers />
       <section id="download" className="section-space closing reveal">
-        <Keyboard closing />
+        <Keyboard />
         <div className="closing-content"><div className="section-heading"><h2>Make the next keystroke count.</h2><p>Keep the examples and shortcuts handy.</p></div><Download /><a href="#demo" className="closing-key"><KeyboardIcon size={15} /> Try it in your browser</a></div>
       </section>
     </main>

@@ -1,3 +1,5 @@
+import { Clock3, Command, ShieldCheck, UserRound } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
 export function Light({ className = '' }: { className?: string }) {
@@ -13,44 +15,71 @@ export function Light({ className = '' }: { className?: string }) {
 }
 
 export function HeroLight() {
-  const upper = 'M-65 672C113 650 139 314 388 230C654 141 767 340 961 305C1082 283 1144 228 1260 160C1191 277 1099 377 962 398C766 426 608 261 422 321C235 381 167 652-65 739Z'
-  const lower = 'M-66 749C155 751 233 528 433 486C657 439 762 645 1007 542C1120 495 1178 397 1260 344C1196 490 1121 581 1007 631C757 740 610 539 448 570C253 606 189 780-66 802Z'
+  const facets = [
+    { shape: 'M231 112L857 697 796 739 455 436Z', opacity: .9 },
+    { shape: 'M315 166L895 629 1025 799 467 497Z', opacity: .62 },
+    { shape: 'M403 143L1008 488 896 538 573 307Z', opacity: .48 },
+    { shape: 'M231 434L596 639 740 810 468 705Z', opacity: .33 },
+  ]
   return <svg className="hero-light" viewBox="0 0 1200 900" aria-hidden="true">
     <defs>
-      <linearGradient id="hero-ribbon" x1="13%" y1="13%" x2="77%" y2="84%">
-        <stop stopColor="#0e0a13" /><stop offset=".29" stopColor="#701523" /><stop offset=".49" stopColor="#d42838" />
-        <stop offset=".65" stopColor="#fe553c" /><stop offset=".75" stopColor="#81202d" /><stop offset="1" stopColor="#160d18" />
+      <linearGradient id="hero-material" x1="30%" y1="8%" x2="65%" y2="94%">
+        <stop stopColor="#0d0a11" /><stop offset=".23" stopColor="#62152a" />
+        <stop offset=".48" stopColor="#d52933" /><stop offset=".6" stopColor="#fc493b" />
+        <stop offset=".77" stopColor="#791926" /><stop offset="1" stopColor="#0b080d" />
       </linearGradient>
-      <linearGradient id="hero-edge">
-        <stop stopColor="#ff6363" stopOpacity="0" /><stop offset=".24" stopColor="#94323b" /><stop offset=".47" stopColor="#ff9171" />
-        <stop offset=".68" stopColor="#fe553c" stopOpacity=".5" /><stop offset="1" stopColor="#fe553c" stopOpacity="0" />
+      <linearGradient id="hero-edge" x1="13%" y1="0%" x2="83%" y2="90%">
+        <stop stopColor="#a42738" stopOpacity="0" /><stop offset=".4" stopColor="#fa633d" />
+        <stop offset=".62" stopColor="#ff9a72" /><stop offset="1" stopColor="#e43135" stopOpacity="0" />
       </linearGradient>
-      <radialGradient id="hero-vignette" cx="52%" cy="49%" r="52%">
-        <stop offset=".16" stopColor="white" /><stop offset=".66" stopColor="white" stopOpacity=".87" /><stop offset="1" stopColor="white" stopOpacity="0" />
+      <radialGradient id="hero-vignette" cx="52%" cy="47%" r="52%">
+        <stop offset=".2" stopColor="white" /><stop offset=".75" stopColor="white" stopOpacity=".73" /><stop offset="1" stopColor="white" stopOpacity="0" />
       </radialGradient>
       <radialGradient id="hero-pocket">
-        <stop stopColor="#07080a" stopOpacity=".86" /><stop offset="1" stopColor="#07080a" stopOpacity="0" />
+        <stop stopColor="#07080a" stopOpacity=".77" /><stop offset="1" stopColor="#07080a" stopOpacity="0" />
       </radialGradient>
       <mask id="hero-edges"><rect width="1200" height="900" fill="url(#hero-vignette)" /></mask>
-      <clipPath id="hero-facets"><path d={upper} /><path d={lower} /></clipPath>
-      <filter id="hero-bloom" x="-25%" y="-40%" width="150%" height="180%"><feGaussianBlur stdDeviation="30" /></filter>
-      <filter id="hero-grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch" /></filter>
+      <clipPath id="hero-facets">{facets.map(({ shape }) => <path key={shape} d={shape} />)}</clipPath>
+      <filter id="hero-bloom" x="-25%" y="-40%" width="150%" height="180%"><feGaussianBlur stdDeviation="23" /></filter>
+      <filter id="hero-grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch" /></filter>
     </defs>
     <g mask="url(#hero-edges)">
-      <g className="hero-ribbons">
-        <g fill="#e22535" opacity=".53" filter="url(#hero-bloom)"><path d={upper} /><path d={lower} /></g>
-        <path d={upper} fill="url(#hero-ribbon)" opacity=".74" />
-        <path d={lower} fill="url(#hero-ribbon)" opacity=".93" />
-        <g fill="none" stroke="url(#hero-edge)">
-          <path d={upper} strokeWidth="1.5" /><path d={lower} strokeWidth="2" />
-          <path d="M5 659C185 592 235 245 504 249C678 252 804 385 974 357C1089 337 1165 256 1244 212M-12 756C220 745 271 520 475 523C661 525 778 681 988 588C1094 541 1142 474 1217 418" opacity=".65" />
-          <path d="M76 420C212 367 257 191 468 174C668 158 810 302 974 260M200 745C338 659 341 609 478 608C629 607 772 792 1032 656" opacity=".34" />
+      <g className="hero-facets">
+        <g fill="#e52b35" opacity=".66" filter="url(#hero-bloom)">
+          {facets.slice(0, 3).map(({ shape }) => <path key={shape} d={shape} />)}
         </g>
-        <rect width="1200" height="900" clipPath="url(#hero-facets)" filter="url(#hero-grain)" opacity=".21" className="hero-grain" />
+        <g fill="url(#hero-material)" stroke="url(#hero-edge)" strokeWidth="1.25">
+          {facets.map(({ shape, opacity }) => <path key={shape} d={shape} opacity={opacity} />)}
+        </g>
+        <path d="M325 124L1004 540M368 227L1001 839M598 316L1010 437M227 476L590 796" fill="none" stroke="url(#hero-edge)" opacity=".42" />
+        <rect width="1200" height="900" clipPath="url(#hero-facets)" filter="url(#hero-grain)" opacity=".24" className="hero-grain" />
       </g>
-      <ellipse cx="600" cy="428" rx="340" ry="176" fill="url(#hero-pocket)" />
+      <ellipse cx="600" cy="425" rx="340" ry="161" fill="url(#hero-pocket)" />
     </g>
   </svg>
+}
+
+function FeatureKey({ Icon, title, copy }: { Icon: LucideIcon; title: string; copy: string }) {
+  return <div className="feature-key"><Icon size={21} aria-hidden="true" /><p><strong>{title}.</strong> {copy}</p></div>
+}
+
+export function FeatureKeyboard() {
+  return <div className="feature-keyboard">
+    <div className="feature-key-row feature-function" aria-hidden="true">{['esc', 'F1', 'F2', 'F3', 'F4'].map(key => <span className="feature-keycap" key={key}>{key}</span>)}</div>
+    <div className="feature-key-row" aria-hidden="true">{['± §', '! 1', '@ 2', '# 3', '$ 4'].map(pair => <span className="feature-keycap" key={pair}>{pair.split(' ').map(key => <span key={key}>{key}</span>)}</span>)}</div>
+    <div className="feature-key-row feature-key-upper">
+      <span className="feature-keycap" aria-hidden="true">⇥</span>
+      <FeatureKey Icon={Clock3} title="Fast" copy="Find it as you type." />
+      <FeatureKey Icon={Command} title="Ergonomic" copy="Keep your hands on the keys." />
+    </div>
+    <div className="feature-key-row feature-key-lower">
+      <FeatureKey Icon={UserRound} title="Personal" copy="Keep your tools close." />
+      <FeatureKey Icon={ShieldCheck} title="Reliable" copy="The same shortcuts each time." />
+      <span className="feature-keycap" aria-hidden="true">S</span><span className="feature-keycap" aria-hidden="true">D</span>
+    </div>
+    <div className="feature-key-row feature-key-bottom" aria-hidden="true">{['⇧', '~', 'Z', 'X', 'C'].map(key => <span className="feature-keycap" key={key}>{key}</span>)}</div>
+    <div className="feature-key-row feature-key-bottom" aria-hidden="true">{['fn', '⌃', '⌥', '⌘', ''].map(key => <span className="feature-keycap" key={key}>{key}</span>)}</div>
+  </div>
 }
 
 const keyRows = [
@@ -62,8 +91,8 @@ const keyRows = [
   'fn control option command Space command option',
 ]
 
-export function Keyboard({ closing = false }: { closing?: boolean }) {
-  return <div className={`keyboard ${closing ? 'keyboard-closing' : 'keyboard-side'}`} aria-hidden="true">
+export function Keyboard() {
+  return <div className="keyboard keyboard-closing" aria-hidden="true">
     {keyRows.map((row, i) => <div className="key-row" key={row}>{row.split(' ').map((key, j) => <span className={`key ${key === 'Space' ? 'key-space' : ''} ${i === 5 && (j === 3 || j === 4) ? 'key-lit' : ''}`} key={j}>{key === 'command' || key === 'option' || key === 'control' ? <><small>{key === 'command' ? '⌘' : key === 'option' ? '⌥' : '⌃'}</small>{key}</> : key === 'Space' ? '' : key}</span>)}</div>)}
   </div>
 }
