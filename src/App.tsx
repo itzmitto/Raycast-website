@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, Code2, Command, FileText, Github, Keyboard as KeyboardIcon, Link2, Menu, MessageCircle, StickyNote, Terminal, Timer, X } from 'lucide-react'
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, Braces, Code2, Command, Crosshair, FileText, Github, Keyboard as KeyboardIcon, Link2, Menu, MessageCircle, StickyNote, Terminal, Timer, UserRound, X, Zap } from 'lucide-react'
 import Launcher from './Launcher'
 import { Assistant, Automation, Extensions, Testimonials } from './Showcases'
-import { Diagram, Keyboard, Light } from './Visuals'
+import { Diagram, HeroLight, Keyboard, Light } from './Visuals'
 
 const navLinks = [
   ['Launcher', '#demo'], ['Features', '#features'], ['Extensions', '#extensions'], ['Assist', '#assistant'],
@@ -26,9 +26,9 @@ const resources = [
 
 const footer = [
   { name: 'Product', links: [['Launcher', '#demo'], ['Productivity', '#features'], ['Extensions', '#extensions'], ['Assist', '#assistant'], ['Download', '#download']] },
-  { name: 'Core tools', links: [['Clipboard history', '#demo'], ['Calculator', '#demo'], ['Window layouts', '#demo'], ['Workspace Notes', '#tools'], ['Daily Planner', '#tools']] },
-  { name: 'Workflows', links: [['Snippets', '#automation'], ['Quicklinks', '#automation'], ['Hotkeys and aliases', '#automation'], ['Focus', '#assistant']] },
-  { name: 'Project', links: [['About Keystream', '#top'], ['Demo workflows', '#stories'], ['Design study', '#about']] },
+  { name: 'Core tools', links: [['Clipboard history', '#demo'], ['Calculator', '#demo'], ['Window layouts', '#demo'], ['Workspace Notes', '#tools'], ['Daily Planner', '#tools'], ['File Finder', '#tools'], ['Focus Block', '#tools']] },
+  { name: 'Workflows', links: [['Snippets', '#automation'], ['Quicklinks', '#automation'], ['Hotkeys and aliases', '#automation'], ['Focus', '#assistant'], ['Workflow examples', '#stories']] },
+  { name: 'Project', links: [['About Keystream', '#top'], ['Demo workflows', '#stories'], ['Design study', '#about'], ['Guide preview', '#download']] },
   { name: 'Community', links: [['Resource library', '#resources'], ['Workflow stories', '#stories'], ['Community overview', '#community']] },
   { name: 'Developers', links: [['Workbench', '#developers'], ['Extension guide', '/keystream-guide.md'], ['Starter example', '/keystream-guide.md']] },
 ]
@@ -141,7 +141,7 @@ export default function App() {
     <Nav />
     <main id="main">
       <section id="top" className="hero">
-        <Light className="hero-light" />
+        <HeroLight />
         <div className="hero-copy"><h1>Work at the speed<br />of thought.</h1><p>Find what you need, run a command, and get back<br className="hidden sm:block" /> to work. One launcher keeps it all within reach.</p></div>
         <div className="hero-action"><Download /><a href="#demo" className="hero-pill"><Command size={14} /> Explore the interactive demo <ArrowRight size={14} /></a></div>
       </section>
@@ -151,7 +151,7 @@ export default function App() {
       </section>
       <section id="features" className="shell section-space productivity reveal">
         <div className="productivity-copy"><div className="section-heading left"><h2>Keep the work in front of you.</h2><p>Find the next thing without losing track of this one.</p></div><Download placement="feature" /></div>
-        <div className="productivity-art"><Keyboard /><div className="productivity-cards">{[['↯', 'Fast.', 'Find it as you type.'], ['⌘', 'Keyboard-first.', 'Stay on the keys.'], ['◉', 'Personal.', 'Keep your tools close.'], ['◇', 'Focused.', 'A place for each task.']].map(([icon, title, copy]) => <div key={title}><span aria-hidden="true">{icon}</span><p><strong>{title}</strong> {copy}</p></div>)}</div></div>
+        <div className="productivity-art"><Keyboard /><div className="productivity-cards">{[{ Icon: Zap, title: 'Fast.', copy: 'Find it as you type.' }, { Icon: Command, title: 'Keyboard-first.', copy: 'Stay on the keys.' }, { Icon: UserRound, title: 'Personal.', copy: 'Keep your tools close.' }, { Icon: Crosshair, title: 'Focused.', copy: 'A place for each task.' }].map(({ Icon, title, copy }) => <div key={title}><Icon size={22} aria-hidden="true" /><p><strong>{title}</strong> {copy}</p></div>)}</div></div>
       </section>
       <Extensions />
       <Assistant />
